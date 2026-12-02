@@ -42,7 +42,7 @@ export default function Layout() {
           <View style={{flex:1,minHeight:100}}/>
           <Action onPress={() => setScreen(backendConfigured ? 'auth':'app')}>Let’s get started</Action>
           <Pressable accessibilityRole="button" style={{padding:22,alignItems:'center'}} onPress={() => setScreen('auth')}><Text style={s.link}>I already have a profile</Text></Pressable>
-          <Text style={[s.small,{textAlign:'center'}]}>Demo edition · Sample readings and menus</Text>
+          <Text style={[s.small,{textAlign:'center'}]}>Daily edition · Menus that fit your day</Text>
         </View>
       </SafeAreaView>}
   </ThemeProvider>;

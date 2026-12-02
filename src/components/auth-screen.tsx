@@ -31,7 +31,7 @@ export default function AuthScreen({ onContinueDemo }: AuthScreenProps) {
 
   const submit = async () => {
     setMessage('');
-    if (!backendConfigured) { setMessage('Accounts are not available in this demo yet. Continue below to explore MISE.'); return; }
+    if (!backendConfigured) { setMessage('Accounts are not available right now. Continue below to explore MISE.'); return; }
     if (!email.trim() || password.length < 6 || (mode === 'signUp' && !name.trim())) {
       setMessage(mode === 'signUp' ? 'Add your name, email, and a password with 6+ characters.' : 'Enter your email and password.');
       return;
@@ -81,7 +81,7 @@ export default function AuthScreen({ onContinueDemo }: AuthScreenProps) {
             </Pressable>
           </View>
 
-          {mode === 'signUp' ? <Text style={styles.legal}>Demo accounts include fictional age, sex, weight, device, and food preferences saved to your profile.</Text> : null}
+          {mode === 'signUp' ? <Text style={styles.legal}>Your profile, food preferences and wearable readings are saved to your account.</Text> : null}
           {mode === 'signUp' ? <TextInput value={name} onChangeText={setName} placeholder="Your name" placeholderTextColor="#839087" style={styles.input} autoCapitalize="words" /> : null}
           <TextInput value={email} onChangeText={setEmail} placeholder="Email address" placeholderTextColor="#839087" style={styles.input} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
           <TextInput value={password} onChangeText={setPassword} placeholder="Password" placeholderTextColor="#839087" style={styles.input} secureTextEntry autoComplete={mode === 'signUp' ? 'new-password' : 'password'} />
@@ -94,7 +94,7 @@ export default function AuthScreen({ onContinueDemo }: AuthScreenProps) {
           <Text style={styles.legal}>By continuing, you agree to use this app for wellness guidance, not medical diagnosis.</Text>
           {onContinueDemo ? (
             <Pressable onPress={onContinueDemo} style={styles.demoButton}>
-              <Text style={styles.demoText}>Preview demo without an account</Text>
+              <Text style={styles.demoText}>Continue without an account</Text>
             </Pressable>
           ) : null}
         </View>

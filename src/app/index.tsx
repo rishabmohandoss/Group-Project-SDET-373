@@ -44,7 +44,7 @@ export default function Today() {
     <Action onPress={async () => setNotice(await sendTestNotification() ? 'Sent. Look for it in a second.' : 'Notifications are off. Enable them in Settings (not supported on web).')}>Send me a notification</Action>
     {!!notice && <Text accessibilityLiveRegion="polite" style={s.small}>{notice}</Text>}
     <Pressable accessibilityRole="button" onPress={() => router.navigate('/vitals')} style={[s.card,{flexDirection:'row',alignItems:'center',gap:12}]}>
-      <Text style={{color:blue,fontSize:22}}>♧</Text><Text style={[s.small,{flex:1}]}>Vitals — sample readings until a wearable is connected.</Text><Text style={s.link}>›</Text>
+      <Text style={{color:blue,fontSize:22}}>♧</Text><Text style={[s.small,{flex:1}]}>Vitals — sleep, heart rate and steps from your watch.</Text><Text style={s.link}>›</Text>
     </Pressable>
   </Page>;
 }

@@ -9,7 +9,7 @@ It runs in Expo Go for everything except wearable data, which needs a developmen
 | Tab | What it does |
 | --- | --- |
 | **Today** | Greets you, shows your next meal for the time of day, your food preferences, a "how was last night's dinner?" check-in, and a button that sends a test notification. |
-| **Vitals** | Wearable connection card (Apple Health on iPhone, Health Connect on Android) plus sample readings, clearly labelled as samples. |
+| **Vitals** | Connect your watch (Apple Watch on iPhone, Pixel Watch on Android), then see sleep score, resting heart rate, steps and body battery, with a suggestion for the day. |
 | **Discover** | Search recipes by name (filtered to your diet and avoided foods) and find restaurants and cafes within about 1.5 km using your location. |
 | **Plan** | Today's breakfast, lunch and dinner with photos, ingredients and method. Swap any meal, or build a fresh menu. |
 | **List** | A shopping list merged from today's menu. Ticks are remembered. |
@@ -63,7 +63,7 @@ A demo account exists for testing:
 
 On the welcome screen tap **I already have a profile** and sign in. The email address is fake, so password reset emails will not arrive.
 
-You can also tap **Preview demo without an account** to use the app signed out. Signed out, preferences and notification settings stay on the phone, notifications are not logged, and recipes come from TheMealDB.
+You can also tap **Continue without an account** to use the app signed out. Signed out, preferences and notification settings stay on the phone, notifications are not logged, and recipes come from TheMealDB.
 
 ## Run it
 
@@ -97,7 +97,6 @@ Wearable sync is manual, reads steps, resting heart rate and sleep, and stores o
 - Recipes from TheMealDB have no cost or cooking time, and the catalogue is a few hundred recipes.
 - Nearby places have no prices or opening hours.
 - Meal feedback is stored but does not yet change future menus.
-- Vitals readings below the wearable card are sample data.
 - Notification logging cannot see notifications that were dismissed before the app next opened.
 - Settings and meal plans are stored on the phone, so they do not follow you to another device (preferences also sync to your account).
 - The sample profile fields created at signup (age, sex, weight, example watch) are fictional.

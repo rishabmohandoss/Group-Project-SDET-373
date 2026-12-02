@@ -7,16 +7,19 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import PreferencesCard from '@/components/preferences-card';
 import NotificationSettingsCard from '@/components/notification-settings';
 import { deleteAccount, getProfile, signOut as logOut, type Profile } from '@/lib/account';
+import { getConnection, type WearableConnection } from '@/lib/wearable';
 
 
 export default function AccountScreen() {
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [watch, setWatch] = useState<WearableConnection | null>(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       let active = true;
+      getConnection().then(c => { if (active) setWatch(c); }).catch(() => {});
       getProfile().then(next => { if (active) setProfile(next); })
         .catch(error => { if (active) setMessage(error instanceof Error ? error.message : 'Could not load profile.'); });
       return () => { active = false; };
@@ -56,14 +59,14 @@ export default function AccountScreen() {
             <Text style={styles.kicker}>MISE · YOUR PROFILE</Text>
             <Pressable onPress={() => router.navigate('/')}><Text style={styles.close}>Done</Text></Pressable>
           </View>
-          <Text style={styles.title}>{profile ? profile?.display_name || 'Your profile' : 'Demo profile'}</Text>
+          <Text style={styles.title}>{profile ? profile?.display_name || 'Your profile' : 'Guest'}</Text>
           <Text style={styles.email}>{profile ? profile.email : 'Your personal edition, coming together.'}</Text>
 
           {message ? <Text style={styles.email}>{message}</Text> : null}
           <View style={styles.card}>
             <Text style={styles.cardKicker}>ACCOUNT STATUS</Text>
-            <Text style={styles.cardTitle}>{profile ? 'Account connected' : 'Demo mode'}</Text>
-            <Text style={styles.cardBody}>{profile ? 'Your profile is saved to your account. Wearable readings and menus are still demo data.' : 'You’re exploring a sample profile. No wearable is connected, and all readings are illustrative.'}</Text>
+            <Text style={styles.cardTitle}>{profile ? 'Account connected' : 'Not signed in'}</Text>
+            <Text style={styles.cardBody}>{profile ? 'Your profile, preferences and wearable readings are saved to your account.' : 'Your preferences and readings are saved on this phone. Sign in to keep them with your account.'}</Text>
           </View>
 
           <PreferencesCard />
@@ -72,11 +75,11 @@ export default function AccountScreen() {
           {profile ? (
             <>
               <View style={styles.card}>
-                <Text style={styles.cardKicker}>{profile.profileDataSource === 'demo' ? 'SAMPLE PROFILE · FICTIONAL DETAILS' : 'PROFILE DETAILS'}</Text>
+                <Text style={styles.cardKicker}>PROFILE DETAILS</Text>
                 <Text style={styles.cardBody}>Age: {profile.age ?? 'Not set'} · Sex: {profile.sex ?? 'Not set'}</Text>
                 <Text style={styles.cardBody}>Weight: {profile.weightKg != null ? `${profile.weightKg} kg` : 'Not set'}</Text>
-                <Text style={styles.cardTitle}>{profile.device?.model ?? 'No device added'}</Text>
-                <Text style={styles.cardBody}>{profile.device?.isConnected ? 'Connected' : 'No wearable connected'}</Text>
+                <Text style={styles.cardTitle}>{watch?.model ?? profile.device?.model ?? 'No device added'}</Text>
+                <Text style={styles.cardBody}>{watch || profile.device?.isConnected ? 'Connected' : 'Not connected · connect it in Vitals'}</Text>
                 {profile.preferences ? <>
                   <Text style={styles.cardBody}>Diet: {profile.preferences.diet}</Text>
                   <Text style={styles.cardBody}>Favorites: {profile.preferences.favoriteCuisines.join(', ')}</Text>
@@ -84,7 +87,6 @@ export default function AccountScreen() {
                   <Text style={styles.cardBody}>${profile.preferences.mealBudgetMin}–{profile.preferences.mealBudgetMax} {profile.preferences.currency} per meal · {profile.preferences.maxCookingMinutes} min · {profile.preferences.spiceLevel}</Text>
                   <Text style={styles.cardBody}>Goals: {profile.preferences.goals.join(', ')}</Text>
                 </> : null}
-                {profile.profileDataSource === 'demo' ? <Text style={styles.cardBody}>These sample details were saved with your account for the demo. They do not describe you or a real device connection.</Text> : null}
               </View>
               <Pressable onPress={signOut} disabled={busy} style={styles.secondaryButton}><Text style={styles.secondaryText}>Sign out</Text></Pressable>
               <Pressable onPress={confirmDelete} disabled={busy} style={styles.deleteButton}>
